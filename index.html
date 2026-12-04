@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simulador de Máquina de Turing</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <h1 id="titulo-maquina">Simulador de Máquina de Turing</h1>
+      <p class="subtitulo">Práctica 9 — Máquina de Turing Determinista de 1 Cinta</p>
+    </header>
+
+    <!-- Sección de Configuración y Controles -->
+    <section class="panel controles-grid">
+      <!-- Subir archivo .txt -->
+      <div class="control-grupo">
+        <label for="archivo-txt" class="label">1. Cargar definición (.txt)</label>
+        <div class="file-wrapper">
+          <input type="file" id="archivo-txt" accept=".txt" />
+        </div>
+        <small id="nombre-archivo" class="hint">Ningún archivo seleccionado</small>
+      </div>
+
+      <!-- Input de palabra -->
+      <div class="control-grupo">
+        <label for="input-palabra" class="label">2. Palabra de entrada (w)</label>
+        <div class="input-row">
+          <input type="text" id="input-palabra" placeholder="Ej. 0110 o 11+111" disabled />
+          <button id="btn-cargar" class="btn btn-secundario" disabled>Cargar</button>
+        </div>
+        <small id="info-alfabeto" class="hint">Alfabeto Σ: —</small>
+      </div>
+
+      <!-- Botones de ejecución -->
+      <div class="control-grupo">
+        <label class="label">3. Control de ejecución</label>
+        <div class="botones-ejecucion">
+          <button id="btn-paso" class="btn btn-primario" disabled>Siguiente paso</button>
+          <button id="btn-todo" class="btn btn-exito" disabled>Ejecutar todo</button>
+          <button id="btn-reiniciar" class="btn btn-neutro" disabled>Reiniciar</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Mensajes de Error o Estado Final -->
+    <div id="banner-mensaje" class="banner oculto"></div>
+
+    <!-- Indicadores en tiempo real -->
+    <section class="panel estado-bar">
+      <div class="stat-card">
+        <span class="stat-label">Estado Actual</span>
+        <span id="estado-actual" class="stat-valor badge-estado">—</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Símbolo bajo cabezal</span>
+        <span id="simbolo-actual" class="stat-valor">—</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Pasos ejecutados</span>
+        <span id="contador-pasos" class="stat-valor">0</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Estatus</span>
+        <span id="estatus-maquina" class="stat-valor">Esperando archivo</span>
+      </div>
+    </section>
+
+    <!-- Visualización de la Cinta -->
+    <section class="panel cinta-seccion">
+      <div class="cinta-header">
+        <h2>Cinta de la Máquina</h2>
+        <span class="leyenda">
+          <span class="cuadro-muestra"></span> Posición del cabezal
+        </span>
+      </div>
+      
+      <div class="cinta-viewport" id="cinta-viewport">
+        <div class="cinta-track" id="cinta-contenedor">
+          <p class="placeholder-cinta">Carga un archivo .txt e ingresa una palabra para visualizar la cinta.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Detalles formales y Bitácora estado por estado -->
+    <div class="detalles-grid">
+      <section class="panel">
+        <h3>Definición Formal M = (Q, Σ, T, δ, q0, B, F)</h3>
+        <div id="info-formal" class="info-formal">
+          <p class="placeholder-texto">Sin definición cargada.</p>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h3>Historial de Ejecución (Estado por Estado)</h3>
+        <div class="historial-scroll" id="historial-contenedor">
+          <p class="placeholder-texto">Aquí aparecerá cada transición ejecutada.</p>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- Primero la lógica del integrante 2 y luego el controlador de interfaz -->
+  <script src="Logica.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
